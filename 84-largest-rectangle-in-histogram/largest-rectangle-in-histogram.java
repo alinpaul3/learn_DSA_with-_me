@@ -3,17 +3,24 @@ class Solution {
         int n = heights.length;
         Stack<Integer> stack = new Stack<>();
         int maxArea = 0;
-
         for (int i = 0; i <= n; i++) {
-            int currHeight = (i == n) ? 0 : heights[i]; 
-            while (!stack.isEmpty() && currHeight < heights[stack.peek()]) {
-                int height = heights[stack.pop()];
-                int width = stack.isEmpty() ? i : i - stack.peek() - 1;
-                maxArea = Math.max(maxArea, height * width);
+            while (!stack.isEmpty() &&
+                   (i == n || heights[i] < heights[stack.peek()])) {
+                int top = stack.pop();
+                int height = heights[top];
+                int width;
+                if (stack.isEmpty()) {
+                    width = i;
+                } else {
+                    width = i - stack.peek() - 1;
+                }
+                int area = height * width;
+                maxArea = Math.max(maxArea, area);
             }
-            stack.push(i);
+            if (i < n) {
+                stack.push(i);
+            }
         }
         return maxArea;
     }
 }
-
